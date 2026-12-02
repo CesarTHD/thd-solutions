@@ -3,7 +3,7 @@
  * Usam blocos neutros no lugar de valores para não sugerir métricas reais.
  * Para exibir screenshots reais, registre-os em src/config/project-media.ts.
  */
-import { BarChart3, Database, Gift, LayoutDashboard, MessageCircle, Settings, Users, Workflow } from "lucide-react";
+import { BarChart3, Clock, Database, Filter, Gift, LayoutDashboard, Megaphone, MessageCircle, Settings, Users, Workflow } from "lucide-react";
 import type { ReactNode } from "react";
 import type { ProjectMockup } from "@/content/types";
 
@@ -159,10 +159,65 @@ function AutomationMockup() {
   );
 }
 
+function CampaignsMockup() {
+  const segments = [
+    { label: "Inativos há 90 dias", w: "70%", active: true },
+    { label: "Compraram no último mês", w: "45%", active: false },
+    { label: "Aniversariantes", w: "30%", active: false },
+  ];
+  return (
+    <BrowserFrame title="Campanhas · Nova campanha">
+      <Sidebar items={[LayoutDashboard, Megaphone, Users, MessageCircle, Settings]} active={1} />
+      <div className="grid flex-1 gap-3 p-4 sm:grid-cols-[1fr_0.9fr] sm:p-5">
+        <div>
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-navy-900">
+            <Filter className="size-3.5 text-electric-600" /> Público
+          </span>
+          <ul className="mt-3 space-y-2">
+            {segments.map((s) => (
+              <li
+                key={s.label}
+                className={`rounded-lg border px-2.5 py-2 ${s.active ? "border-electric-300 bg-electric-50" : "border-slate-200"}`}
+              >
+                <span className="flex items-center justify-between gap-2">
+                  <span className="text-[10.5px] font-medium text-navy-800">{s.label}</span>
+                  <span
+                    className={`size-3 rounded-full border ${s.active ? "border-electric-600 bg-electric-600" : "border-slate-300"}`}
+                  />
+                </span>
+                <span className="mt-1.5 block h-1.5 rounded-full bg-slate-200" style={{ width: s.w }} />
+              </li>
+            ))}
+          </ul>
+          <span className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-500">
+            <Clock className="size-3" /> Envio programado
+          </span>
+        </div>
+        <div className="rounded-lg bg-[#efeae2] p-2.5">
+          <span className="block text-[9.5px] font-medium text-slate-500">Pré-visualização</span>
+          <div className="mt-2 max-w-[92%] rounded-lg rounded-tl-none bg-white p-2 shadow-sm">
+            <span className="block h-1.5 w-4/5 rounded-full bg-slate-300" />
+            <span className="mt-1.5 block h-1.5 w-full rounded-full bg-slate-200" />
+            <span className="mt-1.5 block h-1.5 w-3/5 rounded-full bg-slate-200" />
+            <span className="mt-2 inline-flex rounded bg-amber-50 px-1.5 py-0.5 text-[9px] font-medium text-amber-700">
+              <Gift className="mr-1 size-2.5" /> Cashback disponível
+            </span>
+          </div>
+          <span className="mt-3 flex items-center justify-center gap-1 rounded-md bg-whatsapp-600 py-1.5 text-[10px] font-semibold text-white">
+            <MessageCircle className="size-3" /> Enviar para o segmento
+          </span>
+        </div>
+      </div>
+    </BrowserFrame>
+  );
+}
+
 export function ProjectMockupView({ type }: { type: ProjectMockup }) {
   switch (type) {
     case "loyalty":
       return <LoyaltyMockup />;
+    case "campaigns":
+      return <CampaignsMockup />;
     case "dashboard":
       return <DashboardMockup />;
     case "automation":

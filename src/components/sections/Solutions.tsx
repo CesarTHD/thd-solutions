@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import Link from "next/link";
 import type { Solution, SolutionsContent } from "@/content/types";
 import { solutionMessage } from "@/lib/whatsapp";
+import { TrackedLink } from "@/components/cta/TrackedLink";
 import { WhatsAppCta } from "@/components/cta/WhatsAppCta";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -9,7 +9,11 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 /** Largura do bloco de CTA para completar a última linha da grade (6 colunas no desktop). */
 const CTA_SPAN: Record<number, string> = { 2: "lg:col-span-2", 4: "lg:col-span-4", 6: "lg:col-span-6" };
 
-export function Solutions({ content }: { content: SolutionsContent }) {
+/**
+ * @param service  Serviço da página. Nas páginas de serviço, os eventos usam o serviço da
+ *                 página; na inicial, o id de cada solução.
+ */
+export function Solutions({ content, service }: { content: SolutionsContent; service?: string }) {
   const featuredCount = Math.min(content.featured ?? 2, content.items.length) >= 2 ? 2 : 0;
   const regularCount = content.items.length - featuredCount;
   const remainder = regularCount % 3;
@@ -22,9 +26,9 @@ export function Solutions({ content }: { content: SolutionsContent }) {
       <Container>
         <SectionHeading id="solucoes-title" eyebrow={content.eyebrow} title={content.title} subtitle={content.subtitle} />
 
-        <ul data-reveal="stagger" className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <ul data-reveal="stagger" className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
           {content.items.map((item, i) => (
-            <SolutionCard key={item.id} item={item} featured={i < featuredCount} />
+            <SolutionCard key={item.id} item={item} featured={i < featuredCount} service={service ?? item.id} />
           ))}
 
           <li
@@ -47,7 +51,7 @@ export function Solutions({ content }: { content: SolutionsContent }) {
   );
 }
 
-function SolutionCard({ item, featured }: { item: Solution; featured: boolean }) {
+function SolutionCard({ item, featured, service }: { item: Solution; featured: boolean; service: string }) {
   const { id, icon: Icon, title, description, benefits, href } = item;
   return (
     <li
@@ -79,10 +83,10 @@ function SolutionCard({ item, featured }: { item: Solution; featured: boolean })
       <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-6">
         <WhatsAppCta
           message={solutionMessage(title)}
-          event="solution_click"
-          location="solucoes"
+          event="service_cta_click"
+          position="solucoes"
           buttonId={`solucao_${id}`}
-          solutionCategory={id}
+          service={service}
           leadType="empresa"
           className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-electric-600 transition-colors hover:text-electric-800"
           aria-label={`Falar sobre ${title} pelo WhatsApp`}
@@ -94,12 +98,16 @@ function SolutionCard({ item, featured }: { item: Solution; featured: boolean })
           />
         </WhatsAppCta>
         {href ? (
-          <Link
+          <TrackedLink
             href={href}
+            event="service_cta_click"
+            position="solucoes"
+            buttonId={`solucao_${id}_pagina`}
+            service={id}
             className="py-1 text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-navy-900"
           >
-            Saiba mais<span className="sr-only"> sobre {title.toLowerCase()}</span>
-          </Link>
+            Ver página do serviço<span className="sr-only">: {title.toLowerCase()}</span>
+          </TrackedLink>
         ) : null}
       </div>
     </li>

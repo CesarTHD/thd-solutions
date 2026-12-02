@@ -4,18 +4,17 @@ import type { MouseEvent, ReactNode } from "react";
 import { trackingConfig } from "@/config/tracking";
 import { getAttributionReference } from "@/lib/tracking/attribution";
 import { trackEvent, type LeadType, type TrackEventName } from "@/lib/tracking/events";
-import { buildWhatsAppUrl, getWhatsAppMessage, withReference, type WhatsAppOrigin } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE, withReference } from "@/lib/whatsapp";
 
-interface WhatsAppCtaProps {
-  /** Mensagem padrão por origem. Ignorada quando `message` é informada. */
-  origin?: WhatsAppOrigin;
-  /** Mensagem inicial específica (ex.: vinda do conteúdo da página). */
+export interface WhatsAppCtaProps {
+  /** Mensagem inicial (contextualizada pela página ou pelo serviço). */
   message?: string;
-  /** Onde o botão está (button_location). */
-  location: string;
+  /** Posição do CTA na página (cta_position). */
+  position: string;
   buttonId: string;
-  event?: Extract<TrackEventName, "whatsapp_click" | "solution_click" | "partnership_click">;
-  solutionCategory?: string;
+  event?: Extract<TrackEventName, "whatsapp_click" | "service_cta_click" | "partnership_cta_click">;
+  /** Serviço relacionado (parâmetro `service`). */
+  service?: string;
   leadType?: LeadType;
   className?: string;
   children: ReactNode;
@@ -24,32 +23,31 @@ interface WhatsAppCtaProps {
 
 /**
  * Link para o WhatsApp comercial com mensagem inicial.
- * Funciona sem JavaScript (href estático); com JS, registra o evento.
+ * Funciona sem JavaScript (href estático); com JS, registra UM evento por clique.
  */
 export function WhatsAppCta({
-  origin = "floating",
-  message,
-  location,
+  message = DEFAULT_WHATSAPP_MESSAGE,
+  position,
   buttonId,
   event = "whatsapp_click",
-  solutionCategory,
+  service,
   leadType,
   className = "btn btn-whatsapp",
   children,
   ...rest
 }: WhatsAppCtaProps) {
-  const text = message ?? getWhatsAppMessage(origin);
-  const href = buildWhatsAppUrl(text);
+  const href = buildWhatsAppUrl(message);
 
   function handleClick(e: MouseEvent<HTMLAnchorElement>) {
     if (trackingConfig.whatsappIncludeAttribution) {
-      e.currentTarget.href = buildWhatsAppUrl(withReference(text, getAttributionReference()));
+      e.currentTarget.href = buildWhatsAppUrl(withReference(message, getAttributionReference()));
     }
     trackEvent(event, {
-      button_location: location,
+      cta_position: position,
       button_id: buttonId,
-      solution_category: solutionCategory,
-      lead_type: leadType ?? (event === "partnership_click" ? "software_house" : undefined),
+      service,
+      destination: "whatsapp",
+      lead_type: leadType ?? (event === "partnership_cta_click" ? "software_house" : undefined),
     });
   }
 

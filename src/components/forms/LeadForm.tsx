@@ -1,7 +1,8 @@
 "use client";
 
-import { CheckCircle2, Lock } from "lucide-react";
+import { CheckCircle2, ChevronDown, Lock } from "lucide-react";
 import { useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { formServiceOptions, services, type ServiceId } from "@/config/services";
 import { trackingConfig } from "@/config/tracking";
 import { leadFormShared } from "@/content/landing";
 import {
@@ -13,21 +14,34 @@ import {
   type LeadFormValues,
 } from "@/lib/lead-validation";
 import { getAttributionReference } from "@/lib/tracking/attribution";
-import { trackEvent } from "@/lib/tracking/events";
+import { trackEvent, type LeadType } from "@/lib/tracking/events";
 import { buildLeadMessage, buildWhatsAppUrl, withReference } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 const INITIAL: LeadFormValues = { name: "", system: "", need: "" };
 const FIELD_ORDER: (keyof LeadFormValues)[] = ["name", "system", "need"];
 
+const DEFAULT_SYSTEM_LABEL = "Qual sistema ou ERP sua empresa utiliza?";
+
 interface LeadFormProps {
-  /** solution_category enviada no evento (ex.: geral, integracao, desenvolvimento). */
-  category: string;
+  /** Assunto pré-selecionado (serviço da página). */
+  service: ServiceId;
   needPlaceholder: string;
+  systemLabel?: string;
+  /** Rótulo curto do campo de sistema na mensagem do WhatsApp. */
+  systemMessageLabel?: string;
+  leadType?: LeadType;
 }
 
-export function LeadForm({ category, needPlaceholder }: LeadFormProps) {
+export function LeadForm({
+  service: initialService,
+  needPlaceholder,
+  systemLabel = DEFAULT_SYSTEM_LABEL,
+  systemMessageLabel = "Sistema utilizado",
+  leadType = "empresa",
+}: LeadFormProps) {
   const [values, setValues] = useState<LeadFormValues>(INITIAL);
+  const [service, setService] = useState<ServiceId>(initialService);
   const [errors, setErrors] = useState<LeadFormErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
@@ -53,18 +67,19 @@ export function LeadForm({ category, needPlaceholder }: LeadFormProps) {
       return;
     }
 
-    let message = buildLeadMessage(values);
+    let message = buildLeadMessage({ ...values, service }, systemMessageLabel);
     if (trackingConfig.whatsappIncludeAttribution) {
       message = withReference(message, getAttributionReference());
     }
     const url = buildWhatsAppUrl(message);
 
     // Apenas dados não pessoais seguem para o rastreamento.
-    trackEvent("lead_form_submit", {
-      button_location: "formulario",
+    trackEvent("diagnostic_form_submit", {
+      cta_position: "formulario",
       button_id: "form_diagnostico",
-      solution_category: category,
-      lead_type: "empresa",
+      service,
+      lead_type: leadType,
+      destination: "whatsapp",
     });
 
     setRedirectUrl(url);
@@ -98,6 +113,7 @@ export function LeadForm({ category, needPlaceholder }: LeadFormProps) {
             onClick={() => {
               setRedirectUrl(null);
               setValues(INITIAL);
+              setService(initialService);
               setSubmitted(false);
               setErrors({});
             }}
@@ -125,7 +141,7 @@ export function LeadForm({ category, needPlaceholder }: LeadFormProps) {
       noValidate
       onSubmit={handleSubmit}
       className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lifted sm:p-8"
-      aria-label="Formulário de diagnóstico gratuito"
+      aria-label="Formulário de diagnóstico"
     >
       <div className="grid gap-5">
         <Field label="Nome" field="name" error={errors.name}>
@@ -137,11 +153,32 @@ export function LeadForm({ category, needPlaceholder }: LeadFormProps) {
             {...fieldProps("name", true)}
           />
         </Field>
-        <Field label="Qual sistema ou ERP sua empresa utiliza?" optional field="system" error={errors.system}>
+        <div>
+          <label htmlFor="lead-service" className="mb-1.5 block text-sm font-medium text-navy-900">
+            Assunto
+          </label>
+          <div className="relative">
+            <select
+              id="lead-service"
+              name="service"
+              value={service}
+              onChange={(e) => setService(e.target.value as ServiceId)}
+              className="field-input appearance-none pr-10"
+            >
+              {formServiceOptions.map((id) => (
+                <option key={id} value={id}>
+                  {services[id].label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+          </div>
+        </div>
+        <Field label={systemLabel} optional field="system" error={errors.system}>
           <input
             type="text"
             maxLength={SYSTEM_MAX}
-            placeholder="Nome do sistema, se houver"
+            placeholder={systemLabel === DEFAULT_SYSTEM_LABEL ? "Nome do sistema, se houver" : undefined}
             className="field-input"
             {...fieldProps("system", false)}
           />

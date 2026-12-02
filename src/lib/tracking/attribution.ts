@@ -23,6 +23,7 @@ export type AttributionKey = (typeof ATTRIBUTION_KEYS)[number];
 export type Attribution = Partial<Record<AttributionKey, string>> & { captured_at?: string };
 
 const SESSION_KEY = "lp_attribution_session";
+const LANDING_KEY = "lp_landing_page";
 const PERSIST_KEY = "lp_attribution";
 const PERSIST_DAYS = 90;
 
@@ -62,6 +63,10 @@ function parse(raw: string | null): Attribution | null {
 /** Lê os parâmetros da URL atual e os guarda. Chamado uma vez por carregamento. */
 export function captureAttribution(): void {
   if (typeof window === "undefined") return;
+  // Primeira página vista na sessão (sem query string): mostra qual página de anúncio trouxe o visitante.
+  if (!safeGet(window.sessionStorage, LANDING_KEY)) {
+    safeSet(window.sessionStorage, LANDING_KEY, window.location.pathname);
+  }
   const params = new URLSearchParams(window.location.search);
   const found: Attribution = {};
   for (const key of ATTRIBUTION_KEYS) {
@@ -114,4 +119,20 @@ export function getAttributionReference(): string | null {
   const parts = [a.utm_source, a.utm_medium, a.utm_campaign].filter(Boolean);
   if ((a.gclid || a.gbraid || a.wbraid) && !a.utm_source) parts.unshift("google-ads");
   return parts.length ? parts.join(" / ") : null;
+}
+
+/** Primeira página da sessão (ex.: /integracao-firebird). */
+export function getLandingPage(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  return safeGet(window.sessionStorage, LANDING_KEY) ?? undefined;
+}
+
+/**
+ * Origem resumida da visita: "google_ads" quando há identificador de clique,
+ * senão "utm_source / utm_medium", senão "direto_ou_organico".
+ */
+export function getCampaignOrigin(a: Attribution = getAttribution()): string {
+  if (a.gclid || a.gbraid || a.wbraid) return "google_ads";
+  if (a.utm_source) return [a.utm_source, a.utm_medium].filter(Boolean).join(" / ");
+  return "direto_ou_organico";
 }

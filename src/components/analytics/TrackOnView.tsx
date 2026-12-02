@@ -19,7 +19,7 @@ export function TrackOnView({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { button_location, button_id, solution_category, lead_type } = params;
+  const { cta_position, button_id, service, lead_type } = params;
 
   useEffect(() => {
     const el = ref.current;
@@ -30,7 +30,7 @@ export function TrackOnView({
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           fired.add(key);
-          trackEvent("project_view", { button_location, button_id, solution_category, lead_type });
+          trackEvent("project_view", { cta_position, button_id, service, lead_type });
           observer.disconnect();
         }
       },
@@ -38,7 +38,7 @@ export function TrackOnView({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [button_location, button_id, solution_category, lead_type]);
+  }, [cta_position, button_id, service, lead_type]);
 
   return (
     <div ref={ref} className={className}>

@@ -1,57 +1,70 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
 import type { ServicePageContent } from "@/content/service-pages";
 import { buildPageMetadata } from "@/lib/seo";
+import { serviceJsonLd } from "@/lib/structured-data";
+import { Differentials } from "@/components/sections/Differentials";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
+import { InlineCta } from "@/components/sections/InlineCta";
 import { LeadSection } from "@/components/sections/LeadSection";
 import { Pains } from "@/components/sections/Pains";
+import { Partnership } from "@/components/sections/Partnership";
+import { ProblemSolution } from "@/components/sections/ProblemSolution";
 import { Projects } from "@/components/sections/Projects";
 import { Solutions } from "@/components/sections/Solutions";
 import { Technologies } from "@/components/sections/Technologies";
-import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { JsonLd } from "./JsonLd";
+import { StickyContact } from "./StickyContact";
 
 export function servicePageMetadata(page: ServicePageContent): Metadata {
-  return buildPageMetadata({ ...page.metadata, path: page.path });
+  return {
+    ...buildPageMetadata({ title: page.metadata.title, description: page.metadata.description, path: page.path }),
+    keywords: page.metadata.keywords,
+  };
 }
 
 /**
- * Página de destino de anúncios: mesma estrutura visual da página inicial,
- * com conteúdo focado em uma intenção de pesquisa.
+ * Página de destino de anúncios: mesma identidade visual da página inicial,
+ * com conteúdo e mensagens de WhatsApp focados em uma intenção de pesquisa.
+ * Ordem: problema → contato → solução → exemplos → prova → diferenciais → processo → contato.
  */
 export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: page.serviceName,
-    description: page.metadata.description,
-    url: `${siteConfig.url}${page.path}`,
-    areaServed: { "@type": "Country", name: "Brasil" },
-    provider: { "@type": "ProfessionalService", name: siteConfig.name, url: siteConfig.url },
-  };
+  const event = page.ctaEvent ?? "whatsapp_click";
+  const service = page.service;
+  const cta = { service, event } as const;
 
   return (
     <>
-      <Header />
+      <Header nav={page.nav} whatsappMessage={page.whatsappMessage} {...cta} />
       <main id="conteudo" className="flex-1">
-        <Hero content={page.hero} />
+        <Hero content={page.hero} {...cta} />
         <Pains content={page.pains} />
-        <Solutions content={page.solutions} />
-        <Projects content={page.projects} />
+        <InlineCta content={page.midCta} position="meio_pagina" {...cta} />
+        {page.partnership ? (
+          <Partnership content={page.partnership} whatsappMessage={page.whatsappMessage} id="solucoes" layout="detailed" />
+        ) : null}
+        {page.solutions ? <Solutions content={page.solutions} service={service} /> : null}
+        <ProblemSolution content={page.examples} {...cta} />
+        {page.projects ? (
+          <Projects
+            content={page.projects}
+            event={event === "partnership_cta_click" ? "partnership_cta_click" : "service_cta_click"}
+          />
+        ) : null}
+        <Differentials content={page.differentials} />
         <HowItWorks content={page.process} />
-        <Technologies />
-        <LeadSection content={page.lead} />
+        {page.showTechnologies ? <Technologies /> : null}
+        <LeadSection content={page.lead} event={event} />
         <Faq content={page.faq} />
-        <FinalCta content={page.finalCta} />
+        <FinalCta content={page.finalCta} {...cta} />
       </main>
-      <Footer />
-      <FloatingWhatsApp />
-      <JsonLd data={jsonLd} />
+      <Footer whatsappMessage={page.whatsappMessage} />
+      <StickyContact whatsappMessage={page.whatsappMessage} {...cta} />
+      <JsonLd data={serviceJsonLd({ name: page.serviceName, description: page.metadata.description, path: page.path })} />
     </>
   );
 }

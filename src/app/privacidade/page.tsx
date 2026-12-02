@@ -17,7 +17,7 @@ export const metadata: Metadata = buildPageMetadata({
  * Revise com sua assessoria jurídica e complete os dados do controlador.
  */
 export default function PrivacyPage() {
-  const { name, contact } = siteConfig;
+  const { name, contact, company, legalName, location } = siteConfig;
   return (
     <>
       <Header anchorsOnPage={false} />
@@ -29,15 +29,19 @@ export default function PrivacyPage() {
             <section>
               <h2>1. Sobre esta política</h2>
               <p>
-                Esta política explica como {name} trata informações durante sua visita a esta página, em conformidade
+                Esta política explica como {name} trata informações durante sua visita a este site, em conformidade
                 com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018).
+              </p>
+              <p className="mt-3">
+                Controlador: {legalName || name}
+                {company.cnpj ? `, inscrita no CNPJ sob o nº ${company.cnpj}` : ""}, com sede em {location.label}.
               </p>
             </section>
 
             <section>
               <h2>2. Formulário e WhatsApp</h2>
               <p>
-                As informações preenchidas no formulário (nome, sistema utilizado e descrição da necessidade) não são
+                As informações preenchidas no formulário (nome, assunto, sistema utilizado e descrição da necessidade) não são
                 enviadas nem armazenadas por este site. Elas são usadas somente para montar uma mensagem que é
                 aberta no WhatsApp do seu próprio dispositivo. O envio só acontece se você confirmar a mensagem no
                 aplicativo. A partir daí, a conversa segue as políticas do WhatsApp e é tratada por nossa equipe

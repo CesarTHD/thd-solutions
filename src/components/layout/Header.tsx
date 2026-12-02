@@ -2,18 +2,32 @@
 
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, type NavItem } from "@/config/site";
+import { DEFAULT_WHATSAPP_MESSAGE } from "@/lib/whatsapp";
 import { WhatsAppCta } from "@/components/cta/WhatsAppCta";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "./Logo";
 
-/**
- * @param anchorsOnPage  true quando a página contém as seções do menu (início e páginas de serviço).
- *                       Nas demais, os links apontam para as seções da página inicial.
- */
-export function Header({ anchorsOnPage = true }: { anchorsOnPage?: boolean }) {
+interface HeaderProps {
+  /** Itens do menu (âncoras da própria página). Padrão: menu da página inicial. */
+  nav?: readonly NavItem[];
+  /** false quando a página não contém as seções do menu: os links apontam para a página inicial. */
+  anchorsOnPage?: boolean;
+  whatsappMessage?: string;
+  service?: string;
+  event?: "whatsapp_click" | "partnership_cta_click";
+}
+
+export function Header({
+  nav: navItems = siteConfig.nav,
+  anchorsOnPage = true,
+  whatsappMessage = DEFAULT_WHATSAPP_MESSAGE,
+  service,
+  event = "whatsapp_click",
+}: HeaderProps) {
   const [open, setOpen] = useState(false);
-  const nav = siteConfig.nav.map((item) => ({ ...item, href: anchorsOnPage ? item.href : `/${item.href}` }));
+  const nav = navItems.map((item) => ({ ...item, href: anchorsOnPage ? item.href : `/${item.href}` }));
+  const ctaProps = { message: whatsappMessage, service, event };
 
   useEffect(() => {
     if (!open) return;
@@ -56,8 +70,8 @@ export function Header({ anchorsOnPage = true }: { anchorsOnPage?: boolean }) {
         </nav>
 
         <div className="hidden lg:block">
-          <WhatsAppCta origin="header" location="header" buttonId="header_diagnostico" className="btn btn-navy btn-sm">
-            Solicitar diagnóstico gratuito
+          <WhatsAppCta {...ctaProps} position="header" buttonId="header_especialista" className="btn btn-navy btn-sm">
+            Falar com um especialista
           </WhatsAppCta>
         </div>
 
@@ -93,12 +107,12 @@ export function Header({ anchorsOnPage = true }: { anchorsOnPage?: boolean }) {
             </nav>
             <div className="mt-6">
               <WhatsAppCta
-                origin="header"
-                location="header_mobile"
-                buttonId="header_mobile_diagnostico"
-                className="btn btn-navy w-full"
+                {...ctaProps}
+                position="header_mobile"
+                buttonId="header_mobile_especialista"
+                className="btn btn-whatsapp w-full"
               >
-                Solicitar diagnóstico gratuito
+                Conversar pelo WhatsApp
               </WhatsAppCta>
             </div>
           </Container>

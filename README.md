@@ -5,8 +5,12 @@ Site institucional e páginas de destino para Google Ads. Vende integração de 
 | Rota | Uso |
 |---|---|
 | `/` | Página institucional |
-| `/integracao-de-sistemas` | Destino dos anúncios de integração (sistemas, ERP, API) |
-| `/desenvolvimento-de-software` | Destino dos anúncios de desenvolvimento (software/sistemas sob medida) |
+| `/integracao-de-sistemas` | Anúncios de integração (sistemas, ERP, API) |
+| `/desenvolvimento-de-software` | Anúncios de desenvolvimento (software/sistemas sob medida) |
+| `/integracao-firebird` | Anúncios de integração com bancos Firebird e sistemas legados |
+| `/automacao-de-processos` | Anúncios de automação (cobranças, notificações, n8n) |
+| `/parceria-erp` | Prospecção de fornecedores de ERP e software houses |
+| `/criacao-de-sites` | Anúncios para negócios locais (fora do menu e das soluções da página inicial) |
 | `/privacidade` | Política de privacidade |
 
 **Stack:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 e Lucide React. Não há backend nem banco de dados. Todas as rotas são pré-renderizadas como estáticas.
@@ -32,16 +36,19 @@ npm run dev                  # http://localhost:3000
 
 ## Variáveis de ambiente
 
-Todas estão documentadas em [.env.example](.env.example).
+Todas estão documentadas em [.env.example](.env.example). Campos institucionais vazios (CNPJ, e-mail, LinkedIn) não aparecem no site: nunca preencha com valores de exemplo.
 
 > Variáveis `NEXT_PUBLIC_*` são **embutidas no momento do build**. Se alterar alguma, gere um novo build ou faça um novo deploy.
 
 | Variável | Obrigatória | Uso |
 |---|---|---|
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Sim | Número comercial, só dígitos (ex.: `5511999999999`) |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Sim | Número comercial, só dígitos (ex.: `5561999999999`) |
 | `NEXT_PUBLIC_SITE_URL` | Sim (produção) | URL pública final: canonical, Open Graph, sitemap e robots |
 | `NEXT_PUBLIC_COMPANY_NAME` | Recomendado | Nome da empresa (o padrão é um placeholder) |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Não | E-mail exibido no footer e na política de privacidade |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Recomendado | E-mail corporativo (rodapé, política de privacidade, dados estruturados) |
+| `NEXT_PUBLIC_CNPJ` | Recomendado | CNPJ formatado (rodapé, política de privacidade, dados estruturados) |
+| `NEXT_PUBLIC_COMPANY_LEGAL_NAME` | Não | Razão social |
+| `NEXT_PUBLIC_LINKEDIN_URL` | Recomendado | Página da empresa no LinkedIn |
 | `NEXT_PUBLIC_GTM_ID` | Não | Google Tag Manager (modo recomendado) |
 | `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_GOOGLE_ADS_ID`, `NEXT_PUBLIC_GOOGLE_ADS_*_LABEL` | Não | Modo direto, sem GTM |
 | `NEXT_PUBLIC_WHATSAPP_INCLUDE_ATTRIBUTION` | Não | Acrescenta a origem da campanha à mensagem do WhatsApp |
@@ -55,13 +62,15 @@ src/
   app/                    rotas, layout, metadata, sitemap, robots, ícone, imagem OG
     privacidade/          política de privacidade (modelo LGPD)
   config/
-    site.ts               nome, contatos, navegação, SEO
+    site.ts               nome, contatos, CNPJ, LinkedIn, localização, navegação, SEO
+    services.ts           catálogo de serviços: rotas, rótulos e mensagens do WhatsApp
     pages.ts              rotas e page_type de cada página
-    project-media.ts      screenshots e vídeos reais dos projetos
+    project-media.ts      situação (entregue/em desenvolvimento/demonstração), screenshots e vídeos dos projetos
     tracking.ts           IDs de rastreamento e modo (gtm | gtag | none)
   content/
     landing.ts            textos da página inicial e blocos compartilhados
-    service-pages.ts      textos das páginas /integracao-de-sistemas e /desenvolvimento-de-software
+    projects.ts           portfólio: problema, solução, funcionalidades e benefícios
+    service-pages/        uma página de serviço por arquivo (+ shared.ts com o formato)
     types.ts              formato do conteúdo de cada seção
   components/
     layout/               Header, Footer, Logo, WhatsApp flutuante, ServiceLandingPage (modelo das LPs)
@@ -81,19 +90,22 @@ src/
 
 ## Personalização
 
-- **Textos**: página inicial em [src/content/landing.ts](src/content/landing.ts); páginas de anúncio em [src/content/service-pages.ts](src/content/service-pages.ts).
-- **Mensagens do WhatsApp**: CTAs globais em `whatsappMessages` ([src/lib/whatsapp.ts](src/lib/whatsapp.ts)); hero e portfólio de cada página no próprio conteúdo (`whatsappMessage`).
-- **Nova página de anúncio**: crie um objeto `ServicePageContent` em `service-pages.ts`, uma rota em `src/app/<slug>/page.tsx` usando `ServiceLandingPage`, e registre a rota em `src/config/pages.ts` e em `src/app/sitemap.ts`.
+- **Textos**: página inicial em [src/content/landing.ts](src/content/landing.ts); portfólio em [src/content/projects.ts](src/content/projects.ts); páginas de serviço em [src/content/service-pages/](src/content/service-pages/).
+- **Mensagens do WhatsApp**: mensagem padrão de cada serviço em [src/config/services.ts](src/config/services.ts); cada página define as mensagens dos seus CTAs no próprio conteúdo (`whatsappMessage`).
+- **Dados institucionais** (CNPJ, e-mail, LinkedIn, WhatsApp, localização): [src/config/site.ts](src/config/site.ts) + variáveis de ambiente.
+- **Nova página de serviço**: crie um arquivo em `src/content/service-pages/` (formato em `shared.ts`) e exporte-o no `index.ts`; crie a rota em `src/app/<slug>/page.tsx` usando `ServiceLandingPage`; registre a rota e o `page_type` em `src/config/pages.ts` e o serviço em `src/config/services.ts`. O sitemap é gerado a partir de `routes`.
 - **Cores**: tokens `navy`, `electric` e `whatsapp` em [src/app/globals.css](src/app/globals.css).
 - **Logotipo**: arquivos em [public/brand/](public/brand/), componente [src/components/layout/Logo.tsx](src/components/layout/Logo.tsx), favicon em [src/app/icon.png](src/app/icon.png).
-- **Screenshots e vídeos reais dos projetos**: coloque os arquivos em `public/projects/cashback/`, `public/projects/dashboard/` ou `public/projects/automation/` e registre-os em [src/config/project-media.ts](src/config/project-media.ts) (com largura e altura reais). Exemplo:
+- **Situação dos projetos**: em [src/config/project-media.ts](src/config/project-media.ts), defina `status` como `"entregue"`, `"em_desenvolvimento"` ou `"demonstracao"`. Com `null` (padrão), nenhum selo é exibido.
+- **Screenshots e vídeos reais dos projetos**: coloque os arquivos em `public/projects/cashback/`, `public/projects/campaigns/`, `public/projects/dashboard/` ou `public/projects/automation/` e registre-os em [src/config/project-media.ts](src/config/project-media.ts) (com largura e altura reais). Exemplo:
   ```ts
   cashback: {
+    status: "entregue",
     screenshots: [{ src: "/projects/cashback/clientes.png", alt: "Tela de segmentação de clientes", width: 1600, height: 1000 }],
     video: { src: "/projects/cashback/demo.mp4", poster: "/projects/cashback/demo-poster.jpg", title: "Demonstração do cashback" },
   },
   ```
-  Com screenshots, as imagens podem ser ampliadas em um modal. Enquanto a lista estiver vazia, a página exibe a demonstração ilustrativa, identificada como tal. Use só telas reais e oculte dados de clientes.
+  Com screenshots, as imagens podem ser ampliadas em um modal. Enquanto a lista estiver vazia, a página exibe a ilustração da interface, identificada como tal. Use só telas reais e oculte dados de clientes.
 - **Política de privacidade**: [src/app/privacidade/page.tsx](src/app/privacidade/page.tsx) é um modelo. Revise com a assessoria jurídica.
 
 ## Deploy na Railway
@@ -108,9 +120,10 @@ src/
 
 - [ ] Número do WhatsApp real configurado
 - [ ] `NEXT_PUBLIC_SITE_URL` com o domínio final
-- [ ] Nome da empresa e logotipo definidos
-- [ ] GTM configurado e testado no Preview (ver docs/TRACKING.md)
-- [ ] `lead_form_submit` como conversão principal e cliques como secundárias no Google Ads
+- [ ] CNPJ, e-mail corporativo e LinkedIn configurados
+- [ ] Situação de cada projeto definida em `project-media.ts`
+- [ ] Funcionalidades e benefícios dos projetos revisados em `src/content/projects.ts`
+- [ ] GTM atualizado com os novos nomes de eventos e testado no Preview (ver docs/TRACKING.md)
 - [ ] Política de privacidade revisada
-- [ ] Screenshots reais dos projetos (opcional)
-- [ ] Grupos de anúncio apontando para `/integracao-de-sistemas` e `/desenvolvimento-de-software`
+- [ ] Screenshots reais dos projetos
+- [ ] Grupos de anúncio apontando para as páginas de serviço (tabela em docs/TRACKING.md)

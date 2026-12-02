@@ -1,22 +1,34 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
 import { routes } from "@/config/pages";
-import { faq, finalCta, hero, howItWorks, leadForm, pains, projects, solutions } from "@/content/landing";
+import { siteConfig } from "@/config/site";
+import {
+  faq,
+  finalCta,
+  hero,
+  howItWorks,
+  leadForm,
+  partnership,
+  problemSolution,
+  projects,
+  solutions,
+} from "@/content/landing";
 import { buildPageMetadata } from "@/lib/seo";
-import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import { organizationJsonLd } from "@/lib/structured-data";
+import { DEFAULT_WHATSAPP_MESSAGE, partnershipMessage } from "@/lib/whatsapp";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/layout/JsonLd";
+import { StickyContact } from "@/components/layout/StickyContact";
+import { About } from "@/components/sections/About";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { LeadSection } from "@/components/sections/LeadSection";
-import { Pains } from "@/components/sections/Pains";
+import { Partnership } from "@/components/sections/Partnership";
+import { ProblemSolution } from "@/components/sections/ProblemSolution";
 import { Projects } from "@/components/sections/Projects";
 import { Solutions } from "@/components/sections/Solutions";
-import { SoftwareHouses } from "@/components/sections/SoftwareHouses";
-import { Technologies } from "@/components/sections/Technologies";
 
 export const metadata: Metadata = buildPageMetadata({
   title: `${siteConfig.name} | ${siteConfig.seo.title}`,
@@ -27,17 +39,11 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function Home() {
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: siteConfig.name,
-    description: siteConfig.seo.description,
-    url: siteConfig.url,
-    logo: `${siteConfig.url}/brand/logo.png`,
-    areaServed: { "@type": "Country", name: "Brasil" },
+    ...organizationJsonLd(),
     serviceType: [
       "Integração de sistemas",
       "Desenvolvimento de software sob medida",
-      "Integração com ERP",
+      "Integração com ERP e bancos de dados",
       "Desenvolvimento e integração de APIs",
       "Automação de processos empresariais",
       "Inteligência de dados",
@@ -50,18 +56,18 @@ export default function Home() {
       <Header />
       <main id="conteudo" className="flex-1">
         <Hero content={hero} />
-        <Pains content={pains} />
+        <ProblemSolution content={problemSolution} />
         <Solutions content={solutions} />
         <Projects content={projects} />
-        <SoftwareHouses />
+        <About whatsappMessage={DEFAULT_WHATSAPP_MESSAGE} />
+        <Partnership content={partnership} whatsappMessage={partnershipMessage} />
         <HowItWorks content={howItWorks} />
-        <Technologies />
         <LeadSection content={leadForm} />
         <Faq content={faq} />
         <FinalCta content={finalCta} />
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      <StickyContact />
       <JsonLd data={jsonLd} />
     </>
   );
