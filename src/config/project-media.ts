@@ -61,7 +61,17 @@ export interface ProjectMedia {
 }
 
 export const projectMedia: Record<ProjectId, ProjectMedia> = {
-  cashback: { status: null, screenshots: [] },
+  cashback: {
+    status: null,
+    screenshots: [
+      {
+        src: "/projects/cashback/dashboard.png",
+        alt: "Painel da plataforma de cashback com vendas do ERP, evolução por dia e insights do período",
+        width: 1903,
+        height: 954,
+      },
+    ],
+  },
   campaigns: { status: null, screenshots: [] },
   dashboard: { status: null, screenshots: [] },
   automation: { status: null, screenshots: [] },
