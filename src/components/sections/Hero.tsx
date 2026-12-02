@@ -28,7 +28,7 @@ export function Hero({ content }: { content: HeroContent }) {
           <div className="enter mt-7 flex flex-col gap-3 [--enter-delay:120ms] sm:mt-9 sm:flex-row">
             <WhatsAppCta
               message={content.whatsappMessage}
-              location="hero"
+              position="hero"
               buttonId="hero_diagnostico"
               className="btn btn-primary btn-lg"
             >

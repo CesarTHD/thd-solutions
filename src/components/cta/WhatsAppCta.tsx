@@ -11,11 +11,11 @@ interface WhatsAppCtaProps {
   origin?: WhatsAppOrigin;
   /** Mensagem inicial específica (ex.: vinda do conteúdo da página). */
   message?: string;
-  /** Onde o botão está (button_location). */
-  location: string;
+  /** Onde o botão está (cta_position). */
+  position: string;
   buttonId: string;
-  event?: Extract<TrackEventName, "whatsapp_click" | "solution_click" | "partnership_click">;
-  solutionCategory?: string;
+  event?: Extract<TrackEventName, "whatsapp_click" | "service_cta_click" | "partnership_cta_click">;
+  service?: string;
   leadType?: LeadType;
   className?: string;
   children: ReactNode;
@@ -29,10 +29,10 @@ interface WhatsAppCtaProps {
 export function WhatsAppCta({
   origin = "floating",
   message,
-  location,
+  position,
   buttonId,
   event = "whatsapp_click",
-  solutionCategory,
+  service,
   leadType,
   className = "btn btn-whatsapp",
   children,
@@ -46,10 +46,11 @@ export function WhatsAppCta({
       e.currentTarget.href = buildWhatsAppUrl(withReference(text, getAttributionReference()));
     }
     trackEvent(event, {
-      button_location: location,
+      cta_position: position,
       button_id: buttonId,
-      solution_category: solutionCategory,
-      lead_type: leadType ?? (event === "partnership_click" ? "software_house" : undefined),
+      service,
+      destination: "whatsapp",
+      lead_type: leadType ?? (event === "partnership_cta_click" ? "software_house" : undefined),
     });
   }
 

@@ -56,7 +56,7 @@ export function Header({ anchorsOnPage = true }: { anchorsOnPage?: boolean }) {
         </nav>
 
         <div className="hidden lg:block">
-          <WhatsAppCta origin="header" location="header" buttonId="header_diagnostico" className="btn btn-navy btn-sm">
+          <WhatsAppCta origin="header" position="header" buttonId="header_diagnostico" className="btn btn-navy btn-sm">
             Solicitar diagnóstico gratuito
           </WhatsAppCta>
         </div>
@@ -94,7 +94,7 @@ export function Header({ anchorsOnPage = true }: { anchorsOnPage?: boolean }) {
             <div className="mt-6">
               <WhatsAppCta
                 origin="header"
-                location="header_mobile"
+                position="header_mobile"
                 buttonId="header_mobile_diagnostico"
                 className="btn btn-navy w-full"
               >

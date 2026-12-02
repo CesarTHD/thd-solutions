@@ -21,7 +21,7 @@ const INITIAL: LeadFormValues = { name: "", system: "", need: "" };
 const FIELD_ORDER: (keyof LeadFormValues)[] = ["name", "system", "need"];
 
 interface LeadFormProps {
-  /** solution_category enviada no evento (ex.: geral, integracao, desenvolvimento). */
+  /** service enviado no evento (ex.: geral, integracao, desenvolvimento). */
   category: string;
   needPlaceholder: string;
 }
@@ -60,10 +60,10 @@ export function LeadForm({ category, needPlaceholder }: LeadFormProps) {
     const url = buildWhatsAppUrl(message);
 
     // Apenas dados não pessoais seguem para o rastreamento.
-    trackEvent("lead_form_submit", {
-      button_location: "formulario",
+    trackEvent("diagnostic_form_submit", {
+      cta_position: "formulario",
       button_id: "form_diagnostico",
-      solution_category: category,
+      service: category,
       lead_type: "empresa",
     });
 

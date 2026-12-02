@@ -21,7 +21,7 @@ export function Projects({ content }: { content: ProjectsContent }) {
           {items.map((p, i) => (
             <TrackOnView
               key={p.id}
-              params={{ button_location: "portfolio", button_id: `projeto_${p.id}`, solution_category: p.id }}
+              params={{ cta_position: "portfolio", button_id: `projeto_${p.id}`, service: p.id }}
             >
               <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16" aria-labelledby={`projeto-${p.id}`}>
                 <div data-reveal className={i % 2 === 1 ? "lg:order-2" : ""}>
@@ -61,7 +61,7 @@ export function Projects({ content }: { content: ProjectsContent }) {
           <WhatsAppCta
             origin="projects"
             message={content.cta.whatsappMessage}
-            location="portfolio"
+            position="portfolio"
             buttonId="portfolio_cta"
             className="btn btn-primary btn-lg self-start lg:self-auto"
           >

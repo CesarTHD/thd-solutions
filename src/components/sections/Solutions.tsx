@@ -79,10 +79,10 @@ function SolutionCard({ item, featured }: { item: Solution; featured: boolean })
       <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-6">
         <WhatsAppCta
           message={solutionMessage(title)}
-          event="solution_click"
-          location="solucoes"
+          event="service_cta_click"
+          position="solucoes"
           buttonId={`solucao_${id}`}
-          solutionCategory={id}
+          service={id}
           leadType="empresa"
           className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-electric-600 transition-colors hover:text-electric-800"
           aria-label={`Falar sobre ${title} pelo WhatsApp`}

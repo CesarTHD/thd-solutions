@@ -20,8 +20,8 @@ export function SoftwareHouses() {
           <div className="mt-9">
             <WhatsAppCta
               origin="partnership"
-              event="partnership_click"
-              location="parcerias"
+              event="partnership_cta_click"
+              position="parcerias"
               buttonId="parceria_conversar"
               leadType="software_house"
               className="btn btn-lg whitespace-normal bg-white text-center text-navy-900 hover:bg-navy-50"

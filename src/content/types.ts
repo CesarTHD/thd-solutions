@@ -25,7 +25,7 @@ export interface PainsContent {
 }
 
 export interface Solution {
-  /** Identificador usado como solution_category nos eventos. */
+  /** Identificador usado como `service` nos eventos. */
   id: string;
   icon: LucideIcon;
   title: string;
@@ -83,7 +83,7 @@ export interface FaqContent {
 export interface LeadContent {
   title: string;
   subtitle: string;
-  /** solution_category enviada no evento lead_form_submit. */
+  /** service enviado no evento diagnostic_form_submit. */
   category: string;
   needPlaceholder: string;
 }
