@@ -77,13 +77,6 @@ export const siteConfig = {
     { label: "Parcerias", href: "#parcerias" },
     { label: "Dúvidas", href: "#faq" },
   ],
-
-  /** Páginas de serviço (links internos no rodapé). */
-  services: [
-    { label: "Integração de sistemas", href: "/integracao-de-sistemas" },
-    { label: "Desenvolvimento de software", href: "/desenvolvimento-de-software" },
-    { label: "Parcerias para fornecedores de ERP", href: "/#parcerias" },
-  ],
 } as const;
 
 export type NavItem = { label: string; href: string };

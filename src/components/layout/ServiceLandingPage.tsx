@@ -62,7 +62,7 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
         <Faq content={page.faq} />
         <FinalCta content={page.finalCta} {...cta} />
       </main>
-      <Footer />
+      <Footer whatsappMessage={page.whatsappMessage} />
       <StickyContact whatsappMessage={page.whatsappMessage} {...cta} />
       <JsonLd data={serviceJsonLd({ name: page.serviceName, description: page.metadata.description, path: page.path })} />
     </>
