@@ -18,7 +18,7 @@ export function FinalCta({ content: finalCta }: { content: FinalCtaContent }) {
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-electric-100">{finalCta.subtitle}</p>
             <div className="mt-9 flex justify-center">
-              <WhatsAppCta origin="final_cta" position="cta_final" buttonId="cta_final_especialista" className="btn btn-whatsapp btn-lg">
+              <WhatsAppCta position="cta_final" buttonId="cta_final_especialista" className="btn btn-whatsapp btn-lg">
                 <WhatsAppIcon className="size-5" />
                 {finalCta.cta}
               </WhatsAppCta>

@@ -4,19 +4,36 @@
  * comparar o desempenho da página institucional com o das páginas de anúncio.
  */
 
-export type PageType = "home" | "lp_integracao" | "lp_desenvolvimento" | "privacidade" | "outra";
-
 export const routes = {
   home: "/",
   integracao: "/integracao-de-sistemas",
   desenvolvimento: "/desenvolvimento-de-software",
+  firebird: "/integracao-firebird",
+  automacao: "/automacao-de-processos",
+  parceria: "/parceria-erp",
+  sites: "/criacao-de-sites",
   privacidade: "/privacidade",
 } as const;
+
+export type PageType =
+  | "home"
+  | "lp_integracao"
+  | "lp_desenvolvimento"
+  | "lp_firebird"
+  | "lp_automacao"
+  | "lp_parceria"
+  | "lp_sites"
+  | "privacidade"
+  | "outra";
 
 const PAGE_TYPES: Record<string, PageType> = {
   [routes.home]: "home",
   [routes.integracao]: "lp_integracao",
   [routes.desenvolvimento]: "lp_desenvolvimento",
+  [routes.firebird]: "lp_firebird",
+  [routes.automacao]: "lp_automacao",
+  [routes.parceria]: "lp_parceria",
+  [routes.sites]: "lp_sites",
   [routes.privacidade]: "privacidade",
 };
 

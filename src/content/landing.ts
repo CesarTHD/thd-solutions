@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import type { ProjectId } from "@/config/project-media";
 import { routes } from "@/config/pages";
-import { whatsappMessages } from "@/lib/whatsapp";
+import { DEFAULT_WHATSAPP_MESSAGE } from "@/lib/whatsapp";
 import type {
   FaqContent,
   FinalCtaContent,
@@ -127,7 +127,7 @@ export const hero: HeroContent = {
   primaryCta: "Solicitar diagnóstico gratuito",
   secondaryCta: "Conhecer nossas soluções",
   assurances: sharedAssurances,
-  whatsappMessage: whatsappMessages.hero,
+  whatsappMessage: DEFAULT_WHATSAPP_MESSAGE,
 };
 
 export const pains: PainsContent = {
@@ -245,7 +245,7 @@ export const projects: ProjectsContent = {
     title: "Sua empresa tem um processo parecido?",
     text: "Mostre como funciona hoje e avaliamos o que pode ser integrado ou automatizado.",
     label: "Avaliar minha integração",
-    whatsappMessage: whatsappMessages.projects,
+    whatsappMessage: DEFAULT_WHATSAPP_MESSAGE,
   },
 };
 

@@ -59,7 +59,6 @@ export function Projects({ content }: { content: ProjectsContent }) {
             <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate-600">{content.cta.text}</p>
           </div>
           <WhatsAppCta
-            origin="projects"
             message={content.cta.whatsappMessage}
             position="portfolio"
             buttonId="portfolio_cta"

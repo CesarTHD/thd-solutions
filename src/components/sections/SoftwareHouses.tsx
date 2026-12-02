@@ -1,3 +1,4 @@
+import { partnershipMessage } from "@/lib/whatsapp";
 import { ArrowRight } from "lucide-react";
 import { softwareHouses } from "@/content/landing";
 import { WhatsAppCta } from "@/components/cta/WhatsAppCta";
@@ -19,7 +20,7 @@ export function SoftwareHouses() {
           <p className="mt-5 text-lg leading-relaxed text-navy-200">{softwareHouses.description}</p>
           <div className="mt-9">
             <WhatsAppCta
-              origin="partnership"
+              message={partnershipMessage}
               event="partnership_cta_click"
               position="parcerias"
               buttonId="parceria_conversar"

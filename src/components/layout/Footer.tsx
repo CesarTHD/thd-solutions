@@ -53,7 +53,6 @@ export async function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             <li>
               <WhatsAppCta
-                origin="footer"
                 position="footer"
                 buttonId="footer_whatsapp"
                 className="text-navy-300 transition-colors hover:text-white"

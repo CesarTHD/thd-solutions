@@ -4,7 +4,6 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 export function FloatingWhatsApp() {
   return (
     <WhatsAppCta
-      origin="floating"
       position="botao_flutuante"
       buttonId="floating_whatsapp"
       aria-label="Conversar pelo WhatsApp"
