@@ -23,7 +23,6 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
-import type { ProjectId } from "@/config/project-media";
 import { routes } from "@/config/pages";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/lib/whatsapp";
 import type {
@@ -33,7 +32,6 @@ import type {
   LeadContent,
   PainsContent,
   ProcessContent,
-  Project,
   ProjectsContent,
   SolutionsContent,
 } from "./types";
@@ -47,54 +45,6 @@ export const sharedAssurances = [
   "Desenvolvimento sob medida",
   "Atendimento em todo o Brasil",
 ];
-
-/** Catálogo de projetos. A mídia real fica em src/config/project-media.ts. */
-export const projectCatalog: Record<ProjectId, Project> = {
-  cashback: {
-    id: "cashback",
-    tag: "Relacionamento e fidelização",
-    title: "Plataforma de relacionamento e fidelização",
-    description:
-      "Sistema conectado ao ERP para conhecer melhor os clientes, gerir cashback e criar campanhas de recompra pelo WhatsApp.",
-    features: [
-      "Integração com ERP e banco Firebird",
-      "Cadastro e segmentação de clientes",
-      "Gestão de cashback",
-      "Campanhas via WhatsApp",
-      "Histórico de compras",
-    ],
-    mockup: "loyalty",
-  },
-  dashboard: {
-    id: "dashboard",
-    tag: "Inteligência de dados",
-    title: "Dashboard de inteligência empresarial",
-    description:
-      "Painel que reúne informações de diferentes fontes para acompanhar a operação e apoiar decisões.",
-    features: [
-      "Centralização de informações empresariais",
-      "Indicadores comerciais e operacionais",
-      "Análise de dados",
-      "Acompanhamento de resultados",
-    ],
-    mockup: "dashboard",
-  },
-  automation: {
-    id: "automation",
-    tag: "Integração e automação",
-    title: "Automação de processos empresariais",
-    description:
-      "Fluxos que conectam sistemas e executam tarefas automaticamente, sem transferências manuais de informação.",
-    features: [
-      "Integrações entre sistemas",
-      "APIs REST",
-      "Webhooks",
-      "Automações com n8n",
-      "Processamento e sincronização de dados",
-    ],
-    mockup: "automation",
-  },
-};
 
 export const leadFormShared = {
   cta: "Solicitar diagnóstico gratuito pelo WhatsApp",
@@ -237,16 +187,10 @@ export const solutions: SolutionsContent = {
 
 export const projects: ProjectsContent = {
   eyebrow: "Portfólio",
-  title: "Soluções que desenvolvemos",
+  title: "Projetos que desenvolvemos",
   subtitle:
-    "Tipos de projeto que entregamos para a operação de empresas. As interfaces exibidas são demonstrações ilustrativas, não telas de clientes.",
-  ids: ["cashback", "dashboard", "automation"],
-  cta: {
-    title: "Sua empresa tem um processo parecido?",
-    text: "Mostre como funciona hoje e avaliamos o que pode ser integrado ou automatizado.",
-    label: "Avaliar minha integração",
-    whatsappMessage: DEFAULT_WHATSAPP_MESSAGE,
-  },
+    "Sistemas construídos para resolver problemas concretos de operação. Cada projeto mostra o problema, a solução e o que ela muda no dia a dia.",
+  ids: ["cashback", "campaigns", "dashboard", "automation"],
 };
 
 export const howItWorks: ProcessContent = {

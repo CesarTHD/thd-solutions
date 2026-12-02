@@ -4,6 +4,7 @@
  */
 import type { LucideIcon } from "lucide-react";
 import type { ProjectId } from "@/config/project-media";
+import type { ServiceId } from "@/config/services";
 
 export interface HeroContent {
   eyebrow: string;
@@ -47,15 +48,21 @@ export interface SolutionsContent {
   cta: { title: string; text: string; label: string };
 }
 
-export type ProjectMockup = "loyalty" | "dashboard" | "automation";
+export type ProjectMockup = "loyalty" | "campaigns" | "dashboard" | "automation";
 
 export interface Project {
   id: ProjectId;
   tag: string;
   title: string;
-  description: string;
+  problem: string;
+  solution: string;
   features: string[];
+  benefits: string[];
   mockup: ProjectMockup;
+  /** Serviço relacionado, usado no evento do CTA. */
+  service: ServiceId;
+  /** Mensagem do CTA "conversar sobre uma solução semelhante". */
+  whatsappMessage: string;
 }
 
 export interface ProjectsContent {
@@ -64,7 +71,6 @@ export interface ProjectsContent {
   subtitle: string;
   /** Projetos exibidos, na ordem desejada. */
   ids: ProjectId[];
-  cta: { title: string; text: string; label: string; whatsappMessage: string };
 }
 
 export interface ProcessContent {

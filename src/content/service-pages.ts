@@ -189,12 +189,6 @@ export const integracaoPage: ServicePageContent = {
     subtitle:
       "Tipos de projeto que entregamos conectando sistemas empresariais. As interfaces exibidas são demonstrações ilustrativas, não telas de clientes.",
     ids: ["automation", "cashback", "dashboard"],
-    cta: {
-      title: "Quer integrar sistemas na sua empresa?",
-      text: "Conte quais sistemas precisam conversar e indicamos o melhor caminho.",
-      label: "Avaliar minha integração",
-      whatsappMessage: `Olá! Vim pelo site da ${brand} e gostaria de avaliar uma integração entre os sistemas da minha empresa.`,
-    },
   },
   process,
   faq: {
@@ -360,12 +354,6 @@ export const desenvolvimentoPage: ServicePageContent = {
     subtitle:
       "Tipos de projeto que entregamos para a operação de empresas. As interfaces exibidas são demonstrações ilustrativas, não telas de clientes.",
     ids: ["cashback", "dashboard", "automation"],
-    cta: {
-      title: "Precisa de um sistema parecido?",
-      text: "Conte o que sua empresa precisa e avaliamos a melhor forma de desenvolver.",
-      label: "Solicitar orçamento",
-      whatsappMessage: `Olá! Vim pelo site da ${brand} e gostaria de solicitar um orçamento para desenvolver um sistema.`,
-    },
   },
   process,
   faq: {
