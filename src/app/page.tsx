@@ -1,3 +1,4 @@
+import { organizationJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { routes } from "@/config/pages";
@@ -27,13 +28,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function Home() {
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: siteConfig.name,
-    description: siteConfig.seo.description,
-    url: siteConfig.url,
-    logo: `${siteConfig.url}/brand/logo.png`,
-    areaServed: { "@type": "Country", name: "Brasil" },
+    ...organizationJsonLd(),
     serviceType: [
       "Integração de sistemas",
       "Desenvolvimento de software sob medida",

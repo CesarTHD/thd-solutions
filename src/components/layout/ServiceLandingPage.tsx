@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
+import { serviceJsonLd } from "@/lib/structured-data";
 import type { ServicePageContent } from "@/content/service-pages";
 import { buildPageMetadata } from "@/lib/seo";
 import { Faq } from "@/components/sections/Faq";
@@ -25,16 +25,6 @@ export function servicePageMetadata(page: ServicePageContent): Metadata {
  * com conteúdo focado em uma intenção de pesquisa.
  */
 export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: page.serviceName,
-    description: page.metadata.description,
-    url: `${siteConfig.url}${page.path}`,
-    areaServed: { "@type": "Country", name: "Brasil" },
-    provider: { "@type": "ProfessionalService", name: siteConfig.name, url: siteConfig.url },
-  };
-
   return (
     <>
       <Header />
@@ -51,7 +41,7 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
       </main>
       <Footer />
       <FloatingWhatsApp />
-      <JsonLd data={jsonLd} />
+      <JsonLd data={serviceJsonLd({ name: page.serviceName, description: page.metadata.description, path: page.path })} />
     </>
   );
 }
