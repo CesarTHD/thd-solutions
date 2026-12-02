@@ -145,7 +145,21 @@
   }
 
   .section {
-    @apply py-20 sm:py-24 lg:py-28;
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  /*
+   * Traço sobre o texto do problema (seção "O que podemos resolver").
+   * Cresce da esquerda para a direita quando a linha aparece na tela; sem
+   * animação (sem JS ou com movimento reduzido), o traço já aparece completo.
+   */
+  .strike {
+    background-image: linear-gradient(rgba(148, 163, 184, 0.85), rgba(148, 163, 184, 0.85));
+    background-repeat: no-repeat;
+    background-position: 0 58%;
+    background-size: 100% 1px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .field-input {
@@ -188,6 +202,14 @@
 [data-motion="on"] [data-reveal="stagger"][data-revealed] > * {
   opacity: 1;
   transform: none;
+}
+[data-motion="on"] .strike {
+  background-size: 0 1px;
+  transition: background-size 0.7s var(--ease-out-soft);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 350ms);
+}
+[data-motion="on"] [data-revealed] .strike {
+  background-size: 100% 1px;
 }
 [data-reveal="stagger"] > :nth-child(2) { --reveal-delay: 70ms; }
 [data-reveal="stagger"] > :nth-child(3) { --reveal-delay: 140ms; }

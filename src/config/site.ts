@@ -69,12 +69,13 @@ export const siteConfig = {
     linkedinUrl: clean(process.env.NEXT_PUBLIC_LINKEDIN_URL),
   },
 
-  /** Âncoras presentes na página inicial e nas páginas de serviço. */
+  /** Menu da página inicial (âncoras desta página). */
   nav: [
     { label: "Soluções", href: "#solucoes" },
     { label: "Projetos", href: "#projetos" },
-    { label: "Como funciona", href: "#como-funciona" },
-    { label: "Perguntas frequentes", href: "#faq" },
+    { label: "Sobre", href: "#sobre" },
+    { label: "Parcerias", href: "#parcerias" },
+    { label: "Dúvidas", href: "#faq" },
   ],
 
   /** Páginas de serviço (links internos no rodapé). */
