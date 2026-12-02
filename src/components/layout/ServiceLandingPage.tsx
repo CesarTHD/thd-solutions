@@ -11,7 +11,7 @@ import { Pains } from "@/components/sections/Pains";
 import { Projects } from "@/components/sections/Projects";
 import { Solutions } from "@/components/sections/Solutions";
 import { Technologies } from "@/components/sections/Technologies";
-import { FloatingWhatsApp } from "./FloatingWhatsApp";
+import { StickyContact } from "./StickyContact";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { JsonLd } from "./JsonLd";
@@ -40,7 +40,7 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
         <FinalCta content={page.finalCta} />
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      <StickyContact />
       <JsonLd data={serviceJsonLd({ name: page.serviceName, description: page.metadata.description, path: page.path })} />
     </>
   );

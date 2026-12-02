@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 import { routes } from "@/config/pages";
 import { faq, finalCta, hero, howItWorks, leadForm, pains, projects, solutions } from "@/content/landing";
 import { buildPageMetadata } from "@/lib/seo";
-import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import { StickyContact } from "@/components/layout/StickyContact";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/layout/JsonLd";
@@ -56,7 +56,7 @@ export default function Home() {
         <FinalCta content={finalCta} />
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      <StickyContact />
       <JsonLd data={jsonLd} />
     </>
   );
