@@ -115,6 +115,10 @@ export const firebirdPage: ServicePageContent = {
         a: "Trabalhamos com diferentes versões. A compatibilidade, os drivers necessários e a forma de conexão são avaliados na conversa inicial.",
       },
       {
+        q: "Vocês integram outros bancos além do Firebird?",
+        a: "Sim. Também trabalhamos com SQL Server, Oracle, MySQL, MariaDB, PostgreSQL, SQLite e MongoDB, inclusive para integrar o Firebird a sistemas que usam esses bancos.",
+      },
+      {
         q: "A integração pode deixar o ERP lento?",
         a: "A integração é planejada para minimizar o impacto: consultas otimizadas, sincronização incremental e, quando necessário, uma réplica dos dados para leitura. O comportamento é validado em testes antes da implantação.",
       },

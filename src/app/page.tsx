@@ -43,7 +43,7 @@ export default function Home() {
     serviceType: [
       "Integração de sistemas",
       "Desenvolvimento de software sob medida",
-      "Integração com ERP e bancos Firebird",
+      "Integração com ERP e bancos de dados",
       "Desenvolvimento e integração de APIs",
       "Automação de processos empresariais",
       "Inteligência de dados",

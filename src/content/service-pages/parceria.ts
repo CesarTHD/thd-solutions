@@ -117,7 +117,7 @@ export const parceriaPage: ServicePageContent = {
     eyebrow: `Por que a ${brand}`,
     title: "Um parceiro que entende de ERP.",
     items: [
-      { title: "Experiência com ERPs e bancos de dados", text: "Firebird, PostgreSQL, SQL Server e a rotina de quem usa sistema de gestão no dia a dia." },
+      { title: "Experiência com ERPs e bancos de dados", text: "SQL Server, Oracle, MySQL, PostgreSQL, Firebird e a rotina de quem usa sistema de gestão no dia a dia." },
       { title: "O cliente final continua sendo seu", text: "No formato white label, a relação comercial e o atendimento ficam com você." },
       { title: "Contato direto com quem desenvolve", text: "Sem camadas de gerência entre a sua equipe técnica e a nossa." },
       { title: "Escopo e prazo antes de começar", text: "Cada demanda tem entregas e condições combinadas por escrito." },
@@ -158,7 +158,7 @@ export const parceriaPage: ServicePageContent = {
       },
       {
         q: "Vocês trabalham com qualquer ERP?",
-        a: "Trabalhamos com diferentes tecnologias e bancos de dados, como Firebird, PostgreSQL e SQL Server. A viabilidade técnica é avaliada caso a caso.",
+        a: "Trabalhamos com diferentes tecnologias e bancos de dados, como SQL Server, Oracle, MySQL, MariaDB, PostgreSQL e Firebird. A viabilidade técnica é avaliada caso a caso.",
       },
       {
         q: "Podemos começar com uma demanda pequena?",

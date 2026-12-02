@@ -63,7 +63,7 @@ export const integracaoPage: ServicePageContent = {
         icon: Database,
         title: "Integração com ERP",
         description:
-          "Conectamos seu ERP a lojas virtuais, CRMs, WhatsApp e outros sistemas, com experiência em bancos Firebird, PostgreSQL e SQL Server.",
+          "Conectamos seu ERP a lojas virtuais, CRMs, WhatsApp e outros sistemas, com acesso a bancos SQL Server, Oracle, MySQL, PostgreSQL, Firebird e outros.",
         benefits: ["Sem precisar trocar o ERP", "Dados atualizados automaticamente"],
       },
       {
@@ -74,7 +74,7 @@ export const integracaoPage: ServicePageContent = {
         benefits: ["Comunicação automática entre plataformas", "Monitoramento das integrações"],
       },
       { id: "integracao_software", icon: Network, title: "Integração de software", description: "Sistemas diferentes funcionando como uma operação única, sem redigitação." },
-      { id: "integracao_banco", icon: Cable, title: "Integração de bancos de dados", description: "Sincronização de dados entre bancos e sistemas, com regras de transformação e validação." },
+      { id: "integracao_banco", icon: Cable, title: "Integração de bancos de dados", description: "Sincronização entre bancos como SQL Server, Oracle, MySQL, PostgreSQL e MongoDB, com regras de transformação e validação." },
       {
         id: "sistemas_legados",
         icon: Archive,
@@ -127,7 +127,7 @@ export const integracaoPage: ServicePageContent = {
     items: [
       {
         q: "Quais sistemas vocês conseguem integrar?",
-        a: "ERPs, lojas virtuais, CRMs, plataformas de mensagem e sistemas internos, por meio de APIs REST, webhooks ou acesso a bancos de dados como Firebird, PostgreSQL e SQL Server. Cada cenário é avaliado individualmente.",
+        a: "ERPs, lojas virtuais, CRMs, plataformas de mensagem e sistemas internos, por meio de APIs REST, webhooks ou acesso a bancos de dados como SQL Server, Oracle, MySQL, MariaDB, PostgreSQL, Firebird e MongoDB. Cada cenário é avaliado individualmente.",
       },
       {
         q: "É possível integrar sistemas que não possuem API?",

@@ -51,7 +51,7 @@ const NAVY = "text-navy-600 bg-navy-50";
 
 const VARIANTS: Record<EcosystemVariant, VariantSpec> = {
   erp: {
-    core: { label: "Seu ERP", detail: "Firebird · PostgreSQL · SQL Server", status: "Conectado" },
+    core: { label: "Seu ERP", detail: "SQL Server, Oracle, MySQL, Firebird e outros", status: "Conectado" },
     nodes: [
       { label: "WhatsApp", detail: "Mensagens", icon: "whatsapp", tint: "text-whatsapp-600 bg-emerald-50" },
       { label: "CRM", detail: "Clientes", icon: Users, tint: BLUE },

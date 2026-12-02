@@ -75,7 +75,7 @@ export const companyDifferentials = [
   },
   {
     title: "Especialização em integrações e bancos de dados",
-    text: "Firebird, PostgreSQL, SQL Server, APIs e webhooks fazem parte do nosso dia a dia.",
+    text: "Trabalhamos com SQL Server, Oracle, MySQL, PostgreSQL, Firebird e outros bancos, além de APIs e webhooks.",
   },
   {
     title: "Desenvolvimento personalizado",
@@ -184,7 +184,7 @@ export const solutions: SolutionsContent = {
       title: "Integração de sistemas",
       description:
         "Conectamos ERPs, APIs, bancos de dados e plataformas empresariais, permitindo a comunicação automatizada entre diferentes sistemas.",
-      benefits: ["Informação atualizada em todos os sistemas", "Inclui sistemas legados e bancos Firebird"],
+      benefits: ["Informação atualizada em todos os sistemas", "Inclui sistemas legados e os principais bancos de dados"],
       href: routes.integracao,
     },
     {
@@ -256,7 +256,7 @@ export const about = {
     { label: "Novos módulos e automações", detail: "Funcionalidades que o ERP não oferece", ours: true },
     { label: "Integrações e APIs", detail: "Loja virtual, CRM, WhatsApp, financeiro", ours: true },
     { label: "Seu ERP e sistemas atuais", detail: "Continuam funcionando como hoje", ours: false },
-    { label: "Banco de dados", detail: "Firebird · PostgreSQL · SQL Server", ours: false },
+    { label: "Banco de dados", detail: "SQL Server, Oracle, MySQL, PostgreSQL, Firebird e outros", ours: false },
   ],
   cta: "Falar com quem desenvolve",
 };
@@ -308,8 +308,8 @@ export const faq: FaqContent = {
       a: "Não. Nosso trabalho é complementar o sistema que sua empresa já utiliza, com integrações, automações e novas funcionalidades desenvolvidas em torno dele.",
     },
     {
-      q: "Vocês trabalham com sistemas que utilizam Firebird?",
-      a: "Sim. Temos experiência com Firebird, PostgreSQL e SQL Server. A forma de acesso aos dados e a viabilidade de cada integração são avaliadas na conversa inicial.",
+      q: "Com quais bancos de dados vocês trabalham?",
+      a: "Trabalhamos com os bancos mais usados no mercado, como SQL Server, Oracle, MySQL, MariaDB, PostgreSQL, Firebird, SQLite e MongoDB. Se o seu sistema usa outro banco, também podemos avaliar. A forma de acesso aos dados e a viabilidade de cada integração são avaliadas na conversa inicial.",
     },
     {
       q: "É possível integrar sistemas que não possuem API?",
@@ -351,6 +351,21 @@ export const finalCta: FinalCtaContent = {
 
 export const technologies = {
   title: "Tecnologias e compatibilidade",
-  items: ["Firebird", "PostgreSQL", "SQL Server", "APIs REST", "Webhooks", "WhatsApp", "Node.js", "Python", "n8n"],
-  note: "Trabalhamos com diferentes arquiteturas e tecnologias. A viabilidade de cada integração é avaliada individualmente, conforme as possibilidades de acesso aos seus sistemas.",
+  items: [
+    "SQL Server",
+    "Oracle",
+    "MySQL",
+    "MariaDB",
+    "PostgreSQL",
+    "Firebird",
+    "SQLite",
+    "MongoDB",
+    "APIs REST",
+    "Webhooks",
+    "WhatsApp",
+    "Node.js",
+    "Python",
+    "n8n",
+  ],
+  note: "Seu banco ou sistema não está na lista? Também trabalhamos com outras tecnologias. A viabilidade de cada integração é avaliada individualmente, conforme as possibilidades de acesso aos seus sistemas.",
 };
