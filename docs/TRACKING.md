@@ -44,6 +44,8 @@ A tag do Google Ads (`gtag/js?id=AW-18596529457`) é carregada ao lado do GTM, r
 | `/automacao-de-processos` | `lp_automacao` | `automacao` |
 | `/parceria-erp` | `lp_parceria` | `parceria` |
 | `/criacao-de-sites` | `lp_sites` | `sites` |
+| `/blog` | `blog` | — |
+| `/blog/<slug>` | `blog_post` | serviço do post (`service` em `src/content/blog/posts/<slug>.tsx`) |
 | `/privacidade` | `privacidade` | — |
 
 ## 4. Eventos
@@ -69,7 +71,7 @@ O envio do formulário gera **apenas** `diagnostic_form_submit`, nunca `whatsapp
 | `page_path` | `/integracao-firebird` | Caminho sem query string (a URL pode conter o gclid) |
 | `page_type` | `lp_firebird` | Ver seção 3 |
 | `service` | `firebird`, `parceria`, `integracao` | Serviço da página ou da solução clicada; no formulário, o assunto escolhido |
-| `cta_position` | `hero`, `header`, `meio_pagina`, `solucoes`, `exemplos`, `portfolio`, `sobre`, `parcerias`, `formulario`, `formulario_atalho`, `cta_final`, `botao_flutuante`, `barra_mobile`, `footer` | Posição do CTA na página |
+| `cta_position` | `hero`, `header`, `meio_pagina`, `solucoes`, `exemplos`, `portfolio`, `sobre`, `parcerias`, `formulario`, `formulario_atalho`, `cta_final`, `botao_flutuante`, `barra_mobile`, `footer`, `blog_meio`, `blog_final` | Posição do CTA na página |
 | `button_id` | `hero_especialista`, `solucao_integracao`, `projeto_cashback_cta` | Identificação do elemento |
 | `destination` | `whatsapp`, `service_page`, `partnership_page` | Para onde o clique leva |
 | `intent_level` | `view`, `navigation`, `click_intent`, `form_intent` | Força do sinal |

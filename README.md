@@ -11,6 +11,8 @@ Site institucional e páginas de destino para Google Ads. Vende integração de 
 | `/automacao-de-processos` | Anúncios de automação (cobranças, notificações, n8n) |
 | `/parceria-erp` | Prospecção de fornecedores de ERP e software houses |
 | `/criacao-de-sites` | Anúncios para negócios locais (fora do menu e das soluções da página inicial) |
+| `/blog` | Blog: listagem dos posts (no menu da página inicial e no rodapé) |
+| `/blog/<slug>` | Post do blog (conteúdo escrito direto no código) |
 | `/privacidade` | Política de privacidade |
 
 **Stack:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 e Lucide React. Não há backend nem banco de dados. Todas as rotas são pré-renderizadas como estáticas.
@@ -71,6 +73,7 @@ src/
     landing.ts            textos da página inicial e blocos compartilhados
     projects.ts           portfólio: problema, solução, funcionalidades e benefícios
     service-pages/        uma página de serviço por arquivo (+ shared.ts com o formato)
+    blog/                 posts do blog (posts/<slug>.tsx) e registro (index.ts); imagens em components/blog/figures/
     types.ts              formato do conteúdo de cada seção
   components/
     layout/               Header, Footer, Logo, WhatsApp flutuante, ServiceLandingPage (modelo das LPs)
@@ -94,6 +97,7 @@ src/
 - **Mensagens do WhatsApp**: mensagem padrão de cada serviço em [src/config/services.ts](src/config/services.ts); cada página define as mensagens dos seus CTAs no próprio conteúdo (`whatsappMessage`).
 - **Dados institucionais** (CNPJ, e-mail, LinkedIn, WhatsApp, localização): [src/config/site.ts](src/config/site.ts) + variáveis de ambiente.
 - **Nova página de serviço**: crie um arquivo em `src/content/service-pages/` (formato em `shared.ts`) e exporte-o no `index.ts`; crie a rota em `src/app/<slug>/page.tsx` usando `ServiceLandingPage`; registre a rota e o `page_type` em `src/config/pages.ts` e o serviço em `src/config/services.ts`. O sitemap é gerado a partir de `routes`.
+- **Novo post do blog**: crie `src/content/blog/posts/<slug>.tsx` exportando `post` (formato em `src/content/blog/types.ts`; use um post existente como modelo) e inclua-o na lista de `src/content/blog/index.ts`. A listagem, a página estática, o sitemap e os dados estruturados são gerados automaticamente. No corpo, use as tags HTML comuns (`h2`, `p`, `ul`, `table`) e os blocos `Callout` e `InlinePostCta` de `src/components/blog/ArticleBlocks.tsx`. Para imagens, use as ilustrações prontas de `src/components/blog/figures/` (ou monte novas com as peças de `primitives.tsx`: `Figure`, `Flow`, `FlowNode`, `FlowArrow`, `BrowserFrame`) e, para telas reais, `Screenshot` com o arquivo em `public/`. Ilustrações com números inventados usam `kind="exemplo"`, que identifica os dados como fictícios na legenda. Não altere o slug de um post já publicado.
 - **Cores**: tokens `navy`, `electric` e `whatsapp` em [src/app/globals.css](src/app/globals.css).
 - **Logotipo**: arquivos em [public/brand/](public/brand/), componente [src/components/layout/Logo.tsx](src/components/layout/Logo.tsx), favicon em [src/app/icon.png](src/app/icon.png).
 - **Situação dos projetos**: em [src/config/project-media.ts](src/config/project-media.ts), defina `status` como `"entregue"`, `"em_desenvolvimento"` ou `"demonstracao"`. Com `null` (padrão), nenhum selo é exibido.

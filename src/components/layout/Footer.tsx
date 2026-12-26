@@ -21,6 +21,7 @@ const companyLinks = [
   { label: "Sobre a empresa", href: "/#sobre" },
   { label: "Projetos", href: "/#projetos" },
   { label: "O que resolvemos", href: "/#exemplos" },
+  { label: "Blog", href: routes.blog },
   { label: "Política de privacidade", href: routes.privacidade },
 ];
 

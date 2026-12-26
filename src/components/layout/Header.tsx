@@ -26,7 +26,11 @@ export function Header({
   event = "whatsapp_click",
 }: HeaderProps) {
   const [open, setOpen] = useState(false);
-  const nav = navItems.map((item) => ({ ...item, href: anchorsOnPage ? item.href : `/${item.href}` }));
+  // Âncoras (#secao) apontam para a página inicial quando a seção não está nesta página.
+  const nav = navItems.map((item) => ({
+    ...item,
+    href: anchorsOnPage || !item.href.startsWith("#") ? item.href : `/${item.href}`,
+  }));
   const ctaProps = { message: whatsappMessage, service, event };
 
   useEffect(() => {
