@@ -69,13 +69,14 @@ export const siteConfig = {
     linkedinUrl: clean(process.env.NEXT_PUBLIC_LINKEDIN_URL),
   },
 
-  /** Menu da página inicial (âncoras desta página). */
+  /** Menu da página inicial (âncoras desta página e o blog). */
   nav: [
     { label: "Soluções", href: "#solucoes" },
     { label: "Projetos", href: "#projetos" },
     { label: "Sobre", href: "#sobre" },
     { label: "Parcerias", href: "#parcerias" },
     { label: "Dúvidas", href: "#faq" },
+    { label: "Blog", href: "/blog" },
   ],
 } as const;
 

@@ -51,3 +51,45 @@ export function serviceJsonLd(input: { name: string; description: string; path: 
     },
   ];
 }
+
+/** Trilha de navegação (schema.org BreadcrumbList) a partir da página inicial. */
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Início", path: "/" }, ...items].map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: `${siteConfig.url}${item.path}`,
+    })),
+  };
+}
+
+/** Post do blog (schema.org BlogPosting), com a empresa como autora e editora. */
+export function blogPostingJsonLd(input: {
+  title: string;
+  description: string;
+  path: string;
+  publishedAt: string;
+  updatedAt?: string;
+  keywords: string[];
+}) {
+  const url = `${siteConfig.url}${input.path}`;
+  const organization = { "@id": `${siteConfig.url}/#organizacao`, "@type": "Organization", name: siteConfig.name, url: siteConfig.url };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: input.title,
+    description: input.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: input.publishedAt,
+    dateModified: input.updatedAt ?? input.publishedAt,
+    inLanguage: "pt-BR",
+    keywords: input.keywords.join(", "),
+    image: `${siteConfig.url}/opengraph-image`,
+    author: organization,
+    publisher: { ...organization, logo: { "@type": "ImageObject", url: `${siteConfig.url}/brand/logo.png` } },
+  };
+}

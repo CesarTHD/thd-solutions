@@ -162,6 +162,51 @@
     box-decoration-break: clone;
   }
 
+  /*
+   * Texto dos posts do blog. Os blocos marcados com .not-prose (caixas de
+   * destaque, chamadas) ficam de fora e usam os próprios utilitários.
+   */
+  .prose-blog {
+    @apply text-[1.0625rem] leading-[1.8] text-slate-700;
+  }
+  .prose-blog :where(h2):not(:where(.not-prose, .not-prose *)) {
+    @apply mt-12 mb-4 scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-[1.75rem];
+  }
+  .prose-blog :where(h3):not(:where(.not-prose, .not-prose *)) {
+    @apply mt-9 mb-3 scroll-mt-24 text-xl font-semibold tracking-tight;
+  }
+  .prose-blog :where(p, ul, ol, table):not(:where(.not-prose, .not-prose *)) {
+    @apply my-5;
+  }
+  .prose-blog :where(ul):not(:where(.not-prose, .not-prose *)) {
+    @apply list-disc space-y-2 pl-6 marker:text-electric-500;
+  }
+  .prose-blog :where(ol):not(:where(.not-prose, .not-prose *)) {
+    @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-navy-500;
+  }
+  .prose-blog :where(strong):not(:where(.not-prose, .not-prose *)) {
+    @apply font-semibold text-navy-900;
+  }
+  .prose-blog :where(a):not(:where(.not-prose, .not-prose *)) {
+    @apply font-medium text-electric-600 underline decoration-electric-200 underline-offset-[3px] transition-colors hover:text-electric-700 hover:decoration-electric-600;
+  }
+  .prose-blog :where(code):not(:where(.not-prose, .not-prose *)) {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.875em] text-navy-800;
+  }
+  .prose-blog :where(table):not(:where(.not-prose, .not-prose *)) {
+    /* display: block permite rolagem horizontal em telas estreitas. */
+    @apply block w-full overflow-x-auto border-collapse text-left text-[0.9375rem] leading-relaxed;
+  }
+  .prose-blog :where(th):not(:where(.not-prose, .not-prose *)) {
+    @apply border-b-2 border-slate-200 px-3 py-2.5 align-bottom font-semibold text-navy-900;
+  }
+  .prose-blog :where(td):not(:where(.not-prose, .not-prose *)) {
+    @apply border-b border-slate-200 px-3 py-2.5 align-top;
+  }
+  .prose-blog > :first-child {
+    @apply mt-0;
+  }
+
   .field-input {
     @apply block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[0.9375rem] text-navy-900 shadow-[0_1px_1px_rgba(15,29,54,0.04)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-electric-600 focus:ring-3 focus:ring-electric-100 focus:outline-none aria-invalid:border-red-500 aria-invalid:focus:ring-red-100;
   }
