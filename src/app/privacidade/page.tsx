@@ -22,7 +22,7 @@ export default function PrivacyPage() {
     <>
       <Header anchorsOnPage={false} />
       <main id="conteudo" className="flex-1 bg-white">
-        <Container className="max-w-3xl py-16 sm:py-20">
+        <Container size="narrow" className="py-16 sm:py-20">
           <p className="eyebrow">Transparência</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Política de Privacidade</h1>
           <div className="mt-10 space-y-8 text-[0.9375rem] leading-relaxed text-slate-600 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-navy-900 [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-1.5">
